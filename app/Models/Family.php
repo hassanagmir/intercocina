@@ -9,5 +9,26 @@ class Family extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'image', 'descripion', 'code'];
+    protected $fillable = ['name', 'title', 'image', 'descripion', 'description', 'code'];
+
+    protected static function booted(): void
+    {
+        static::saving(function (self $family) {
+            if ($family->isDirty('title') && $family->title !== null) {
+                $family->name = $family->title;
+            } else {
+                $family->title = $family->name;
+            }
+        });
+    }
+
+    public function articles()
+    {
+        return $this->hasMany(Article::class);
+    }
+
+    public function discounts()
+    {
+        return $this->hasMany(Discount::class);
+    }
 }

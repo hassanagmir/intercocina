@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Users;
 
+use App\Filament\Resources\Clients\RelationManagers\DiscountsRelationManager;
 use App\Filament\Resources\Users\Pages\CreateUser;
 use App\Filament\Resources\Users\Pages\EditUser;
 use App\Filament\Resources\Users\Pages\ListUsers;
@@ -9,13 +10,13 @@ use App\Filament\Resources\Users\Pages\ViewUser;
 use App\Filament\Resources\Users\Schemas\UserForm;
 use App\Filament\Resources\Users\Schemas\UserInfolist;
 use App\Filament\Resources\Users\Tables\UsersTable;
-use Illuminate\Database\Eloquent\Builder;
+use App\Models\User;
+use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
-use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
-use BackedEnum;
 
 class UserResource extends Resource
 {
@@ -25,22 +26,23 @@ class UserResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'full_name';
 
-    protected static string | UnitEnum | null $navigationGroup = "Autorisation";
+    protected static string|UnitEnum|null $navigationGroup = 'Autorisation';
 
     public static function getEloquentQuery(): Builder
     {
-        if (auth()->user()->hasRole(["commercial", "directeur_commercial"])) {
+        if (auth()->user()->hasRole(['commercial', 'directeur_commercial'])) {
             return parent::getEloquentQuery()->role('client');
         }
+
         return parent::getEloquentQuery();
     }
 
     public static function getModelLabel(): string
     {
-        if (auth()->user()->hasRole("commercial")) {
-            return __("Clients");
+        if (auth()->user()->hasRole('commercial')) {
+            return __('Clients');
         } else {
-            return __("Utilisateur");
+            return __('Utilisateur');
         }
     }
 
@@ -67,7 +69,7 @@ class UserResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            DiscountsRelationManager::class,
         ];
     }
 

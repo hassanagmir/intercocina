@@ -1,14 +1,20 @@
 <?php
 
 use App\Http\Controllers\AddressController;
+use App\Http\Controllers\Api\V1\ArticleCategoryController;
+use App\Http\Controllers\Api\V1\ArticleController;
+use App\Http\Controllers\Api\V1\ClientController;
+use App\Http\Controllers\Api\V1\FamilyController;
+use App\Http\Controllers\Api\V1\QuoteController;
+use App\Http\Controllers\Api\V1\TariffController;
 use App\Http\Controllers\Auth\FacebookAuthController;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BrandController;
+use App\Http\Controllers\CareerApplicationController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CityController;
 use App\Http\Controllers\CollectionController;
-use App\Http\Controllers\ColorController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CoverController;
 use App\Http\Controllers\DiscountController;
@@ -28,6 +34,24 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\ViewColorController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+// Quotation administration uses Sanctum and model policies independently of the legacy API key.
+Route::prefix('v1')->name('api.v1.')->middleware('auth:sanctum')->group(function () {
+    Route::get('article-categories/tree', [ArticleCategoryController::class, 'tree'])->name('article-categories.tree');
+    foreach ([
+        'families' => FamilyController::class,
+        'article-categories' => ArticleCategoryController::class,
+        'articles' => ArticleController::class,
+        'tariffs' => TariffController::class,
+        'clients' => ClientController::class,
+        'discounts' => App\Http\Controllers\Api\V1\DiscountController::class,
+    ] as $uri => $controller) {
+        Route::apiResource($uri, $controller)->parameters([$uri => 'record']);
+    }
+    Route::post('quotes/{quote}/status', [QuoteController::class, 'status'])->name('quotes.status');
+    Route::post('quotes/{quote}/duplicate', [QuoteController::class, 'duplicate'])->name('quotes.duplicate');
+    Route::apiResource('quotes', QuoteController::class);
+});
 
 Route::middleware('api.key')->group(function () {
 
@@ -75,7 +99,7 @@ Route::middleware('api.key')->group(function () {
 
     Route::get('posts/home', [PostController::class, 'list']);
     Route::get('view-colors', [ViewColorController::class, 'index']);
-    
+
     Route::prefix('pages')->controller(PageController::class)->group(function () {
         Route::get('/', 'index');
         Route::get('{page:slug}', 'show');
@@ -102,8 +126,6 @@ Route::middleware('api.key')->group(function () {
     Route::apiResource('contacts', ContactController::class)->only(['store']);
     Route::apiResource('subscribers', SubscriberController::class)->only(['store']);
     Route::post('reclamations', [ReclamationController::class, 'store']);
-
-
 
     Route::prefix('orders')->controller(OrderController::class)->group(function () {
         Route::get('list', 'list');
@@ -139,3 +161,5 @@ Route::middleware('api.key')->group(function () {
         });
     });
 });
+
+Route::post('careers/applications', [CareerApplicationController::class, 'store'])->middleware('throttle:careers-applications')->name('careers.applications.store');

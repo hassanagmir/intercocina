@@ -29,6 +29,13 @@ return [
     */
 
     'disks' => [
+        'careers' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/careers'),
+            'visibility' => 'private',
+            'serve' => false,
+            'throw' => true,
+        ],
 
         'local' => [
             'driver' => 'local',

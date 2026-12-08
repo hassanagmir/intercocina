@@ -1,27 +1,24 @@
 <?php
 
 namespace App\Models;
-use Laravel\Sanctum\HasApiTokens;
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-
-
-
 
 use App\Enums\UserStatusEnum;
+// use Illuminate\Contracts\Auth\MustVerifyEmail;
+
 use App\Notifications\ResetPasswordNotification;
 use Filament\Models\Contracts\FilamentUser;
+use Filament\Models\Contracts\HasName;
+use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Filament\Models\Contracts\HasName;
-use Filament\Panel;
-use Spatie\Permission\Traits\HasRoles;
-use BezhanSalleh\FilamentShield\Traits\HasPanelShield;
+use Laravel\Sanctum\HasApiTokens;
 use Spatie\Activitylog\LogOptions;
+use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable implements HasName, FilamentUser
+class User extends Authenticatable implements FilamentUser, HasName
 {
-    use HasFactory, Notifiable, HasRoles, HasApiTokens;
+    use HasApiTokens, HasFactory, HasRoles, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -32,7 +29,7 @@ class User extends Authenticatable implements HasName, FilamentUser
         'first_name',
         'last_name',
         'email',
-        "gender",
+        'gender',
         'address',
         'code',
         'phone',
@@ -47,52 +44,49 @@ class User extends Authenticatable implements HasName, FilamentUser
         'provider_id',
         'last_login',
         'type',
-        'company_name'
+        'company_name',
     ];
-
-
 
     public function sendPasswordResetNotification($token)
     {
         try {
             $this->notify(new ResetPasswordNotification($token));
         } catch (\Throwable $th) {
-            //throw $th;
+            // throw $th;
         }
-       
+
     }
 
-    public function shipping(){
+    public function shipping()
+    {
         return $this->belongsTo(Shipping::class);
     }
 
-
-    public function city(){
+    public function city()
+    {
         return $this->belongsTo(City::class);
     }
 
-
     public function getFilamentName(): string
     {
-        if($this->first_name && $this->last_name){
+        if ($this->first_name && $this->last_name) {
             return "{$this->first_name} {$this->last_name}";
-        }elseif($this->name){
+        } elseif ($this->name) {
             return $this->name;
-        }else{
+        } else {
             return $this->email;
         }
     }
 
-
     public function canAccessPanel(Panel $panel): bool
     {
-        return (!$this->hasRole('client'));
+        return ! $this->hasRole('client');
     }
 
-    public function addresses(){
+    public function addresses()
+    {
         return $this->hasMany(Address::class);
     }
-
 
     /**
      * The attributes that should be hidden for serialization.
@@ -114,10 +108,9 @@ class User extends Authenticatable implements HasName, FilamentUser
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
-            'status' => UserStatusEnum::class
+            'status' => UserStatusEnum::class,
         ];
     }
-    
 
     public function getActivitylogOptions(): LogOptions
     {
@@ -125,8 +118,13 @@ class User extends Authenticatable implements HasName, FilamentUser
             ->logOnly(['full_name', 'email']);
     }
 
+    public function discounts()
+    {
+        return $this->hasMany(Discount::class, 'user_id');
+    }
 
-    public function discounts(){
-        return $this->hasMany(Discount::class);
+    public function quotes()
+    {
+        return $this->hasMany(Quote::class, 'client_id');
     }
 }

@@ -2,64 +2,20 @@
 
 namespace App\Filament\Resources\Families;
 
-use App\Filament\Resources\Families\Pages\CreateFamily;
-use App\Filament\Resources\Families\Pages\EditFamily;
-use App\Filament\Resources\Families\Pages\ListFamilies;
-use App\Filament\Resources\Families\Schemas\FamilyForm;
-use App\Filament\Resources\Families\Tables\FamiliesTable;
+use App\Filament\Resources\QuotationCatalogueResource;
 use App\Models\Family;
-use BackedEnum;
-use Filament\Resources\Resource;
-use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
-use Filament\Tables\Table;
 use UnitEnum;
 
-class FamilyResource extends Resource
+class FamilyResource extends QuotationCatalogueResource
 {
     protected static ?string $model = Family::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTableCells;
+    protected static string|UnitEnum|null $navigationGroup = 'Catalog';
 
-    protected static ?string $recordTitleAttribute = 'name';
-
-    protected static string | UnitEnum | null $navigationGroup = "Porduits";
-
-
-    public static function getModelLabel(): string
-    {
-        return __("Famille");
-    }
-
-
-    public static function getPluralModelLabel(): string
-    {
-        return __("Familles");
-    }
-
-    public static function form(Schema $schema): Schema
-    {
-        return FamilyForm::configure($schema);
-    }
-
-    public static function table(Table $table): Table
-    {
-        return FamiliesTable::configure($table);
-    }
-
-    public static function getRelations(): array
-    {
-        return [
-            //
-        ];
-    }
+    protected static ?string $recordTitleAttribute = 'title';
 
     public static function getPages(): array
     {
-        return [
-            'index' => ListFamilies::route('/'),
-            // 'create' => CreateFamily::route('/create'),
-            // 'edit' => EditFamily::route('/{record}/edit'),
-        ];
+        return ['index' => Pages\ListFamilies::route('/'), 'create' => Pages\CreateFamily::route('/create'), 'edit' => Pages\EditFamily::route('/{record}/edit')];
     }
 }

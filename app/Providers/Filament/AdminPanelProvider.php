@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -10,8 +11,6 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
-use Filament\Widgets\AccountWidget;
-use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -30,13 +29,15 @@ class AdminPanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->login()
             ->navigationGroups([
+                'Catalog',
+                'Sales',
                 'Porduits',
                 "Plus d'options",
 
                 'Autorisation',
             ])
             ->brandLogo('\assets\imgs\intercocina-logo.png')
-            ->brandLogoHeight("2.5rem")
+            ->brandLogoHeight('2.5rem')
             ->favicon('\assets\imgs\favicon.png')
             ->colors([
                 'primary' => Color::Rose,
@@ -60,10 +61,10 @@ class AdminPanelProvider extends PanelProvider
                 DispatchServingFilamentEvent::class,
             ])
             ->plugins([
-                 \BezhanSalleh\FilamentShield\FilamentShieldPlugin::make()
-                 ->navigationGroup('Autorisation')
+                FilamentShieldPlugin::make()
+                    ->navigationGroup('Autorisation'),
             ])
-             ->viteTheme('resources/css/filament/admin/theme.css')
+            ->viteTheme('resources/css/filament/admin/theme.css')
             ->authMiddleware([
                 Authenticate::class,
             ]);

@@ -1,7 +1,7 @@
 <?php
 
-test('returns a successful response', function () {
+test('redirects to the public website', function () {
     $response = $this->get('/');
 
-    $response->assertOk();
+    $response->assertRedirect('https://intercocina.com');
 });
