@@ -173,4 +173,21 @@ it('accepts the additional education levels', function ($level) {
     $data = careerPayload();
     $data['educations'][0]['level'] = $level;
     $this->postJson('/api/careers/applications', $data)->assertCreated();
-})->with(['Bac', 'Technicien', 'Technicien spécialisé', 'Master', 'Doctorat']);
+})->with([
+  "Baccalauréat",
+  "Spécialisation professionnelle",
+  "Qualification professionnelle",
+  "Technicien",
+  "Technicien spécialisé",
+  "DEUG",
+  "DEUP",
+  "DUT",
+  "BTS",
+  "Licence fondamentale",
+  "Licence professionnelle",
+  "Bachelor",
+  "Diplôme d'ingénieur",
+  "Master",
+  "Master spécialisé",
+  "Doctorat",
+]);

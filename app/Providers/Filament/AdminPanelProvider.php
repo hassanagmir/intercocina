@@ -34,7 +34,6 @@ class AdminPanelProvider extends PanelProvider
                 'Ventes',
                 'Produits',
                 "Plus d'options",
-
                 'Autorisation',
             ])
             ->brandLogo('\assets\imgs\intercocina-logo.png')
