@@ -6,8 +6,8 @@ use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
@@ -30,7 +30,7 @@ class CollectionForm
                                     ->required()
                                     ->columnSpanFull(),
 
-                                Select::make('products')
+                                Select::make('products')->label('Produits')
                                     ->multiple()
                                     ->preload()
                                     ->relationship('products', 'name'),
@@ -57,10 +57,10 @@ class CollectionForm
                                     ->readOnly()
                                     ->copyable()
                                     ->afterStateHydrated(function ($component, $state) {
-                                        $component->state('https://intercocina.com/collections/' . $state);
-                                    })
-                            ])->columnSpan(1)
-                    ])->columnSpanFull()
+                                        $component->state('https://intercocina.com/collections/'.$state);
+                                    }),
+                            ])->columnSpan(1),
+                    ])->columnSpanFull(),
             ]);
     }
 }

@@ -21,7 +21,7 @@ class GroupResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::RectangleGroup;
 
-    protected static string | UnitEnum | null $navigationGroup = "Porduits";
+    protected static string|UnitEnum|null $navigationGroup = 'Produits';
 
     protected static ?string $recordTitleAttribute = 'name';
 
@@ -37,7 +37,7 @@ class GroupResource extends Resource
 
     public static function getModelLabel(): string
     {
-        return __("Section");
+        return __('Section');
     }
 
     public static function getRelations(): array

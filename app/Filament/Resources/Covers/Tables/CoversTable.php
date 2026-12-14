@@ -15,23 +15,23 @@ class CoversTable
     {
         return $table
             ->columns([
-              Tables\Columns\ImageColumn::make('image'),
+                Tables\Columns\ImageColumn::make('image')->label('Image'),
                 Tables\Columns\TextColumn::make('title')
-                    ->label(__("Titre"))
+                    ->label(__('Titre'))
                     ->searchable(),
                 Tables\Columns\TextColumn::make('created_at')
-                    ->label(__("Créé à"))
+                    ->label(__('Créé à'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('updated_at')
-                    ->label(__("Modifié à"))
+                    ->label(__('Modifié à'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                IconColumn::make('is_public')
+                IconColumn::make('is_public')->label('Public')
                     ->boolean(),
-          
+
             ])
             ->filters([
                 //

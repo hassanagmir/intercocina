@@ -47,11 +47,11 @@ class ProductForm
                                 ->maxLength(255)
                                 ->columnSpan(['md' => 2]),
 
-                            TextInput::make('code')
+                            TextInput::make('code')->label('Code')
                                 ->unique(ignoreRecord: true)
                                 ->maxLength(255),
 
-                            Select::make('status')
+                            Select::make('status')->label('Statut')
                                 ->native(false)
                                 ->options(ProductStatusEnum::toArray())
                                 ->required(),
@@ -102,16 +102,16 @@ class ProductForm
                                 ->searchable()
                                 ->options([
                                     'Longueur' => ['mm' => 'mm', 'cm' => 'cm', 'm' => 'm'],
-                                    'Surface'  => ['mm²' => 'mm²', 'cm²' => 'cm²', 'm²' => 'm²'],
-                                    'Poids'    => ['g' => 'g', 'kg' => 'kg'],
-                                    'Volume'   => ['ml' => 'ml', 'L' => 'L'],
+                                    'Surface' => ['mm²' => 'mm²', 'cm²' => 'cm²', 'm²' => 'm²'],
+                                    'Poids' => ['g' => 'g', 'kg' => 'kg'],
+                                    'Volume' => ['ml' => 'ml', 'L' => 'L'],
                                 ]),
 
                             Toggle::make('is_new')
                                 ->inline(false)
                                 ->label(__('Nouveau')),
 
-                            Textarea::make('description')
+                            Textarea::make('description')->label('Description')
                                 ->rows(3)
                                 ->columnSpanFull(),
                         ]),
@@ -178,10 +178,9 @@ class ProductForm
                             ->cloneable()
                             ->reorderable()
                             ->addActionLabel('Ajouter une dimension')
-                            ->itemLabel(fn (array $state): ?string =>
-                                ($state['code'] ?? '—') . ' · ' .
-                                ($state['height'] ?? '?') . 'x' . ($state['width'] ?? '?') .
-                                ' · ' . ($state['price'] ?? '?') . ' MAD')
+                            ->itemLabel(fn (array $state): ?string => ($state['code'] ?? '—').' · '.
+                                ($state['height'] ?? '?').'x'.($state['width'] ?? '?').
+                                ' · '.($state['price'] ?? '?').' MAD')
                             ->columns(['default' => 2, 'md' => 4, 'xl' => 6])
                             ->columnSpanFull()
                             ->schema(DimensionFields::make()),
@@ -191,7 +190,7 @@ class ProductForm
                             DimensionsRelationManager::class,
                             fn (Model $record, Page $livewire): array => [
                                 'ownerRecord' => $record,
-                                'pageClass'   => $livewire::class,
+                                'pageClass' => $livewire::class,
                             ],
                         )
                             ->key('dimensions-relation-manager')

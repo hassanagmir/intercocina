@@ -12,12 +12,12 @@ class ViewImageForm
         return $schema
             ->components([
                 TextInput::make('name')
-                    ->label(__("Color name"))
+                    ->label(__('Nom de la couleur'))
                     ->required(),
-                TextInput::make('path')
+                TextInput::make('path')->label('Chemin')
                     ->required(),
-                TextInput::make('string'),
-                TextInput::make('view_color_id')
+                TextInput::make('string')->label('Texte'),
+                TextInput::make('view_color_id')->label('Couleur de vue')
                     ->required()
                     ->numeric(),
             ]);

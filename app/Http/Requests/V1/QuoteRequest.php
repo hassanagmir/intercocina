@@ -15,8 +15,8 @@ class QuoteRequest extends FormRequest
     {
         return [
             'client_id' => 'required|integer|exists:users,id',
-            'quote_date' => 'sometimes|required|date_format:Y-m-d',
-            'valid_until' => 'nullable|date_format:Y-m-d|after_or_equal:'.($this->input('quote_date') ?? today()->toDateString()),
+            'quote_date' => 'exclude',
+            'valid_until' => 'exclude',
             'notes' => 'nullable|string|max:10000',
             'lines' => 'required|array|min:1|max:100',
             'lines.*.id' => 'sometimes|integer',

@@ -25,7 +25,7 @@ class OrderResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'product.name';
 
-    protected static string | UnitEnum | null $navigationGroup = "Porduits";
+    protected static string|UnitEnum|null $navigationGroup = 'Produits';
 
     public static function form(Schema $schema): Schema
     {
@@ -42,7 +42,6 @@ class OrderResource extends Resource
         return OrdersTable::configure($table);
     }
 
-
     public static function getNavigationBadge(): ?string
     {
         return parent::getEloquentQuery()->where('status', 1)->count();
@@ -55,9 +54,8 @@ class OrderResource extends Resource
 
     public static function getModelLabel(): string
     {
-        return __("Commande");
+        return __('Commande');
     }
-
 
     public static function getGloballySearchableAttributes(): array
     {
@@ -74,4 +72,3 @@ class OrderResource extends Resource
         ];
     }
 }
-

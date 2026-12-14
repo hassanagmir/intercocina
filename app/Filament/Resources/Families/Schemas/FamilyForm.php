@@ -3,8 +3,8 @@
 namespace App\Filament\Resources\Families\Schemas;
 
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
 class FamilyForm
@@ -20,7 +20,7 @@ class FamilyForm
                     ->columnSpanFull()
                     ->image(),
                 TextInput::make('name')
-                    ->label('Nom Famille')
+                    ->label('Nom de famille')
                     ->required(),
                 TextInput::make('code')
                     ->label('Code')

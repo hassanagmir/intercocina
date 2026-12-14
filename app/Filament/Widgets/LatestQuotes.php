@@ -20,8 +20,8 @@ class LatestQuotes extends TableWidget
 
     public function table(Table $table): Table
     {
-        return $table->query(Quote::with('client')->latest('id')->limit(5))->paginated(false)
-            ->columns([TextColumn::make('quote_number'), TextColumn::make('client.name'), TextColumn::make('status')->badge(), TextColumn::make('total_incl_tax')->money('MAD')])
+        return $table->heading('Derniers devis')->query(Quote::with('client')->latest('id')->limit(5))->paginated(false)
+            ->columns([TextColumn::make('quote_number')->label('Numéro de devis'), TextColumn::make('client.name')->label('Client'), TextColumn::make('status')->label('Statut')->badge(), TextColumn::make('total_incl_tax')->label('Total TTC')->money('MAD')])
             ->recordUrl(fn (Quote $record) => QuoteResource::getUrl('view', ['record' => $record]));
     }
 }

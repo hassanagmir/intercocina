@@ -17,7 +17,7 @@ class ListArticles extends ListRecords
         return [
             CreateAction::make(),
             ImportArticlesAction::make(),
-            Action::make('importTemplate')->label('Download import template')->icon('heroicon-o-arrow-down-tray')
+            Action::make('importTemplate')->label('Télécharger le modèle d’import')->icon('heroicon-o-arrow-down-tray')
                 ->action(fn () => response()->download(resource_path('imports/articles-template.csv'), 'articles-template.csv', ['Content-Type' => 'text/csv; charset=UTF-8'])),
         ];
     }

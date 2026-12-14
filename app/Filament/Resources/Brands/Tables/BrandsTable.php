@@ -14,19 +14,19 @@ class BrandsTable
     {
         return $table
             ->columns([
-                 Tables\Columns\ImageColumn::make('logo')
-                    ->label(__("Logo"))
-                    // ->circular()
+                Tables\Columns\ImageColumn::make('logo')
+                    ->label(__('Logo'))
+                   // ->circular()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('name')
-                    ->label(__("Marque"))
+                    ->label(__('Marque'))
                     ->searchable(),
 
-                Tables\Columns\IconColumn::make('status')
+                Tables\Columns\IconColumn::make('status')->label('Statut')
                     ->boolean(),
 
                 Tables\Columns\TextColumn::make('created_at')
-                    ->label(__("Crée le"))
+                    ->label(__('Crée le'))
                     ->date()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),

@@ -15,7 +15,13 @@ enum QuoteStatus: string implements HasColor, HasLabel
 
     public function getLabel(): string
     {
-        return ucfirst($this->value);
+        return match ($this) {
+            self::Draft => 'Brouillon',
+            self::Sent => 'Envoyé',
+            self::Accepted => 'Accepté',
+            self::Rejected => 'Refusé',
+            self::Expired => 'Expiré',
+        };
     }
 
     public function getColor(): string

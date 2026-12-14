@@ -18,6 +18,10 @@ use Filament\Tables\Table;
 
 class ViewColorResource extends Resource
 {
+    protected static ?string $modelLabel = 'Couleur de vue';
+
+    protected static ?string $pluralModelLabel = 'Couleurs de vue';
+
     protected static ?string $model = ViewColor::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;

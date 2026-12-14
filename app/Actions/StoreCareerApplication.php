@@ -5,6 +5,7 @@ namespace App\Actions;
 use App\Mail\ApplicationReceivedMail;
 use App\Mail\NewCareerApplicationMail;
 use App\Models\CareerApplication;
+use App\Services\CareerCvScanner;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -15,8 +16,14 @@ use Illuminate\Support\Str;
 
 class StoreCareerApplication
 {
+    public function __construct(private readonly CareerCvScanner $cvScanner) {}
+
     public function handle(array $data, ?UploadedFile $cv, ?string $ip): CareerApplication
     {
+        if ($cv) {
+            $this->cvScanner->scan($cv);
+        }
+
         $path = null;
         try {
             $application = DB::transaction(function () use ($data, $cv, $ip, &$path) {
@@ -27,7 +34,7 @@ class StoreCareerApplication
                     }
                 }
                 $application = CareerApplication::create([
-                    ...Arr::only($data, ['first_name', 'last_name', 'email', 'phone', 'city', 'lang_arabic', 'lang_french', 'lang_english', 'lang_spanish']),
+                    ...Arr::only($data, ['first_name', 'last_name', 'email', 'phone', 'city', 'skills', 'lang_arabic', 'lang_french', 'lang_english', 'lang_spanish']),
                     'cv_path' => $path,
                     'cv_original_name' => $cv?->getClientOriginalName(),
                     'consent_at' => now(),

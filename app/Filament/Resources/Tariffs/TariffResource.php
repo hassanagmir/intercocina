@@ -8,9 +8,13 @@ use UnitEnum;
 
 class TariffResource extends QuotationCatalogueResource
 {
+    protected static ?string $modelLabel = 'Tarif';
+
+    protected static ?string $pluralModelLabel = 'Tarifs';
+
     protected static ?string $model = Tariff::class;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Catalog';
+    protected static string|UnitEnum|null $navigationGroup = 'Catalogue';
 
     protected static ?string $recordTitleAttribute = 'title';
 

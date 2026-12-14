@@ -16,23 +16,23 @@ class EventsTable
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('title')
-                    ->label(__("Titre"))
+                    ->label(__('Titre'))
                     ->searchable(),
                 Tables\Columns\TextColumn::make('city')
-                    ->label(__("Ville"))
+                    ->label(__('Ville'))
                     ->searchable(),
                 Tables\Columns\TextColumn::make('date')
-                    ->label(__("Date"))
+                    ->label(__('Date'))
                     ->date()
                     ->sortable(),
 
-                Tables\Columns\TextColumn::make('user')
+                Tables\Columns\TextColumn::make('user')->label('Utilisateur')
                     ->state(function (Model $query) {
                         return $query->first_name;
                     })
                     ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('created_at')
-                    ->label(__("Crée le"))
+                    ->label(__('Crée le'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),

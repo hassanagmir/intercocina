@@ -16,22 +16,22 @@ class ViewColorsTable
     {
         return $table
             ->columns([
-                ImageColumn::make('image'),
+                ImageColumn::make('image')->label('Image'),
                 TextColumn::make('name')
-                    ->label(__("Couleur"))
+                    ->label(__('Couleur'))
                     ->searchable(),
                 TextColumn::make('code')
                     ->label(__('Référence'))
                     ->searchable(),
                 TextColumn::make('product.name')
-                    ->label(__("Produit"))
+                    ->label(__('Produit'))
                     ->sortable(),
-                
-                TextColumn::make('created_at')
+
+                TextColumn::make('created_at')->label('Créé le')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
+                TextColumn::make('updated_at')->label('Modifié le')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),

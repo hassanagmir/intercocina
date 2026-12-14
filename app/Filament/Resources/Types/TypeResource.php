@@ -11,17 +11,20 @@ use App\Models\Type;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
 class TypeResource extends Resource
 {
+    protected static ?string $modelLabel = 'Type';
+
+    protected static ?string $pluralModelLabel = 'Types';
+
     protected static ?string $model = Type::class;
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-swatch';
 
-    protected static string | UnitEnum | null $navigationGroup = "Porduits";
+    protected static string|UnitEnum|null $navigationGroup = 'Produits';
 
     protected static ?string $recordTitleAttribute = 'name';
 

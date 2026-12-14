@@ -8,9 +8,13 @@ use UnitEnum;
 
 class FamilyResource extends QuotationCatalogueResource
 {
+    protected static ?string $modelLabel = 'Famille';
+
+    protected static ?string $pluralModelLabel = 'Familles';
+
     protected static ?string $model = Family::class;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Catalog';
+    protected static string|UnitEnum|null $navigationGroup = 'Catalogue';
 
     protected static ?string $recordTitleAttribute = 'title';
 

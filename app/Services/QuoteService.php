@@ -86,7 +86,7 @@ class QuoteService
     {
         return DB::transaction(function () use ($original) {
             $original = Quote::lockForUpdate()->findOrFail($original->id);
-            $quote = Quote::create(['client_id' => $original->client_id, 'quote_date' => today(), 'notes' => $original->notes, 'created_by' => auth()->id()]);
+            $quote = Quote::create(['client_id' => $original->client_id, 'quote_date' => today('Africa/Casablanca'), 'notes' => $original->notes, 'created_by' => auth()->id()]);
             foreach ($original->lines as $line) {
                 $copy = $line->replicate(['quote_id']);
                 $quote->lines()->save($copy);

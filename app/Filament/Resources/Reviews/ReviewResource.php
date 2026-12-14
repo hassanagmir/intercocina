@@ -10,11 +10,11 @@ use App\Filament\Resources\Reviews\Schemas\ReviewForm;
 use App\Filament\Resources\Reviews\Schemas\ReviewInfolist;
 use App\Filament\Resources\Reviews\Tables\ReviewsTable;
 use App\Models\Review;
+use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 use UnitEnum;
-use BackedEnum;
 
 class ReviewResource extends Resource
 {
@@ -24,20 +24,17 @@ class ReviewResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'full_name';
 
-
-    protected static string | UnitEnum | null $navigationGroup = "Porduits";
+    protected static string|UnitEnum|null $navigationGroup = 'Produits';
 
     public static function getModelLabel(): string
     {
-        return __("Avis");
+        return __('Avis');
     }
 
     public static function getNavigationBadge(): ?string
     {
         return parent::getEloquentQuery()->where('status', false)->count();
     }
-
-
 
     public static function form(Schema $schema): Schema
     {

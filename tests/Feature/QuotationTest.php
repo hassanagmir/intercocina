@@ -29,6 +29,7 @@ use App\Models\User;
 use App\Services\QuotePricingService;
 use App\Services\QuoteService;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\CarbonImmutable;
 use Database\Seeders\QuotationSeeder;
 use Filament\Facades\Filament;
 use Illuminate\Support\Facades\DB;
@@ -389,4 +390,20 @@ test('client filters render users without a username using their name or email',
     Livewire::test(ListDiscounts::class)->assertOk()->assertSee('Sara Amrani')->assertSee($unnamed->email)
         ->filterTable('client', $user->id)->assertCountTableRecords(1);
     Livewire::test(ListQuotes::class)->assertOk()->filterTable('client', $user->id)->assertCountTableRecords(0);
+});
+
+test('API quote creation generates its date and updates preserve it', function () {
+    $this->travelTo(CarbonImmutable::parse('2026-12-08 00:30:00', 'Africa/Casablanca'));
+    $data = quotationPayload($this);
+    $data['quote_date'] = '1990-01-01';
+    $data['valid_until'] = '2099-01-01';
+    $id = $this->postJson('/api/v1/quotes', $data)->assertCreated()
+        ->assertJsonPath('data.quote_date', '2026-12-08')
+        ->assertJsonPath('data.valid_until', null)->json('data.id');
+    $this->travelTo(CarbonImmutable::parse('2026-12-09 00:30:00', 'Africa/Casablanca'));
+    $data['quote_date'] = '2000-01-01';
+    $this->putJson('/api/v1/quotes/'.$id, $data)->assertOk()
+        ->assertJsonPath('data.quote_date', '2026-12-08')->assertJsonPath('data.valid_until', null);
+    $this->postJson('/api/v1/quotes/'.$id.'/duplicate')->assertCreated()
+        ->assertJsonPath('data.quote_date', '2026-12-09');
 });

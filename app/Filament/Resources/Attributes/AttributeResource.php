@@ -7,11 +7,11 @@ use App\Filament\Resources\Attributes\Pages\EditAttribute;
 use App\Filament\Resources\Attributes\Pages\ListAttributes;
 use App\Filament\Resources\Attributes\Schemas\AttributeForm;
 use App\Filament\Resources\Attributes\Tables\AttributesTable;
+use App\Models\Attribute;
+use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
-use App\Models\Attribute;
-use BackedEnum;
 use UnitEnum;
 
 class AttributeResource extends Resource
@@ -22,12 +22,11 @@ class AttributeResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
-
-    protected static string | UnitEnum | null $navigationGroup = "Plus d'options";
+    protected static string|UnitEnum|null $navigationGroup = "Plus d'options";
 
     public static function getModelLabel(): string
     {
-        return __("Attribute");
+        return __('Attribut');
     }
 
     public static function form(Schema $schema): Schema

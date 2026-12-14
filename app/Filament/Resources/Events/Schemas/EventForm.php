@@ -14,22 +14,22 @@ class EventForm
     {
         return $schema
             ->components([
-                 Grid::make(3)
+                Grid::make(3)
                     ->schema([
 
                         Section::make()
                             ->schema([
                                 Forms\Components\Textarea::make('description')
-                                    ->label(__("Descriptin"))
+                                    ->label(__('Description'))
                                     ->columnSpanFull(),
 
                                 Forms\Components\RichEditor::make('content')
-                                    ->label(__("Contenu"))
+                                    ->label(__('Contenu'))
                                     ->columnSpanFull(),
                                 SpatieMediaLibraryFileUpload::make('attachments')
                                     ->responsiveImages()
                                     ->conversion(false)
-                                    ->label(__("Pièces jointes (Images)"))
+                                    ->label(__('Pièces jointes (Images)'))
                                     ->helperText(__("L'image principale est la première et les autres images d'événement avant, vous pouvez télécharger plusieurs images et les réorganiser"))
                                     ->multiple()
                                     ->columns(2)
@@ -42,21 +42,21 @@ class EventForm
                         Section::make()
                             ->schema([
                                 Forms\Components\TextInput::make('title')
-                                    ->label(__("Titre"))
+                                    ->label(__('Titre'))
                                     ->required()
                                     ->maxLength(255),
                                 Forms\Components\TextInput::make('city')
-                                    ->label(__("Ville"))
+                                    ->label(__('Ville'))
                                     ->required()
                                     ->maxLength(255),
                                 Forms\Components\DatePicker::make('date')
-                                    ->label(__("Date"))
+                                    ->label(__('Date'))
                                     ->native(false)
                                     ->required(),
 
-                            ])->columnSpan(1)
+                            ])->columnSpan(1),
 
-                    ])->columnSpanFull()
+                    ])->columnSpanFull(),
 
             ]);
     }

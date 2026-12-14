@@ -16,19 +16,19 @@ class ViewColorForm
             ->components([
                 Grid::make(2)
                     ->schema([
-                        FileUpload::make('image')
+                        FileUpload::make('image')->label('Image')
                             ->image()
                             ->columnSpan(1)
                             ->alignCenter()
                             ->required(),
                     ])->columnSpanFull(),
                 TextInput::make('name')
-                    ->label(__("Couleur"))
+                    ->label(__('Couleur'))
                     ->required(),
                 TextInput::make('code')
                     ->label(__('Référence')),
                 Select::make('product_id')
-                    ->label(__("Produit"))
+                    ->label(__('Produit'))
                     ->searchable()
                     ->preload()
                     ->required()

@@ -243,8 +243,8 @@ Missing or soft-deleted quote: **404**.
 | Field | Required | Type / validation |
 | --- | --- | --- |
 | `client_id` | Yes | Integer; existing `users.id` |
-| `quote_date` | No | `YYYY-MM-DD`; cannot be null if supplied; defaults to today on creation |
-| `valid_until` | No | Nullable `YYYY-MM-DD`; on/after supplied `quote_date`, or today if quote date is omitted |
+| `quote_date` | Server-managed | Ignored in requests. Generated on creation in Africa/Casablanca; preserved on updates. |
+| `valid_until` | Not accepted | Ignored in requests. New API quotes have no expiry; existing stored values are preserved. |
 | `notes` | No | Nullable string, max 10000 characters |
 | `lines` | Yes | Array of 1–100 line objects |
 
@@ -329,8 +329,8 @@ Update semantics:
 - Without a line ID, the server takes a new snapshot using current catalogue prices and dimensions.
 - To change the article, select/change a tariff, or remove a tariff from a line that had one, **omit the old line ID**. Supply the new article/tariff selection.
 - Omitting `discount_percent` re-resolves the current user's family discount. Omitting `tax_rate` uses 20. Resend the existing rates if you want to retain them.
-- Omitted header fields retain existing values. `notes: null` and `valid_until: null` clear those fields.
-- When validating a supplied `valid_until` without `quote_date`, the validator compares it to **today**, even on updates. Supply `quote_date` explicitly when you need comparison against that quote date.
+- Omitted header fields retain existing values. `notes: null` clears notes. Dates are server-managed and cannot be changed through this API.
+- Supplied `quote_date` and `valid_until` are excluded before validation/saving, including legacy client payloads. Duplicating a quote generates a new creation date.
 
 Example retaining one line's saved price and changing its dimensions:
 

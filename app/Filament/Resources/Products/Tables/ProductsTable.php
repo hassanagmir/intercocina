@@ -9,8 +9,6 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Support\Icons\Heroicon;
-use Filament\Tables\Columns\IconColumn;
-use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\SelectColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
@@ -24,46 +22,46 @@ class ProductsTable
         return $table
             ->columns([
                 TextColumn::make('name')
-                    ->label("Produits")
+                    ->label('Produits')
                     ->searchable(),
 
                 TextColumn::make('type.name')
-                    ->label(__("Type"))
+                    ->label(__('Type'))
                     ->numeric()
                     ->searchable()
                     ->sortable(),
 
                 TextColumn::make('piece_count')->counts('piece')
-                    ->label(__("Pièces"))
+                    ->label(__('Pièces'))
                     ->numeric(),
 
                 TextColumn::make('dimensions_count')->counts('dimensions')
-                    ->label(__("Dimensions"))
+                    ->label(__('Dimensions'))
                     ->numeric(),
 
                 SelectColumn::make('status')
                     ->options(ProductStatusEnum::toArray())
-                    ->placeholder("__")
-                    ->label("Etat"),
-                    
+                    ->placeholder('__')
+                    ->label('Etat'),
+
                 ToggleColumn::make('is_new')
-                    ->label(__("Nouveau")),
+                    ->label(__('Nouveau')),
 
                 TextColumn::make('created_at')
-                    ->label(__("Date de création"))
+                    ->label(__('Date de création'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('updated_at')
-                    ->label(__("Date de modification"))
+                    ->label(__('Date de modification'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->reorderable('order')
             ->filters([
-                SelectFilter::make('type')
+                SelectFilter::make('type')->label('Type')
                     ->searchable()
                     ->multiple()
                     ->preload()

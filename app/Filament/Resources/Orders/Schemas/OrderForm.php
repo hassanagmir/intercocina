@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\Orders\Schemas;
 
 use App\Enums\OrderStatusEnum;
-use App\Enums\PaymentEnum;
 use App\Models\Dimension;
 use App\Models\Product;
 use App\Models\User;
@@ -35,11 +34,11 @@ class OrderForm
                             ->schema([
                                 Select::make('product_id')
                                     ->relationship('product', 'name')
-                                    ->label(__("Produit"))
+                                    ->label(__('Produit'))
                                     ->searchable()
                                     ->preload()
                                     ->required()
-                                    ->placeholder("__")
+                                    ->placeholder('__')
                                     ->live()
                                     ->afterStateUpdated(function (Set $set, Get $get) {
                                         $productId = $get('product_id');
@@ -48,15 +47,15 @@ class OrderForm
                                         $product = Product::with('dimensions')->find($productId);
 
                                         if ($product && $product->price) {
-                                            $set("price", $product->price);
-                                            $set("total", intval($get("quantity")) * $product->price);
+                                            $set('price', $product->price);
+                                            $set('total', intval($get('quantity')) * $product->price);
                                         } else {
-                                            $set("price", 0);
+                                            $set('price', 0);
                                             $dimensionId = $get('dimension_id');
                                             if ($dimensionId && $product?->dimensions) {
                                                 $dimension = $product->dimensions->find($dimensionId);
                                                 if ($dimension) {
-                                                    $set("total", intval($get("quantity")) * intval($dimension->price));
+                                                    $set('total', intval($get('quantity')) * intval($dimension->price));
                                                 }
                                             }
                                         }
@@ -66,27 +65,31 @@ class OrderForm
                                     ->hidden(function (Get $get, Set $set) {
                                         static $products = [];
 
-                                        $productId = $get("product_id");
-                                        if (!$productId) return false;
+                                        $productId = $get('product_id');
+                                        if (! $productId) {
+                                            return false;
+                                        }
 
-                                        if (!isset($products[$productId])) {
+                                        if (! isset($products[$productId])) {
                                             $products[$productId] = Product::find($productId);
                                         }
 
                                         $product = $products[$productId];
                                         if ($product?->price) {
-                                            $set("price", $product->price);
+                                            $set('price', $product->price);
+
                                             return false;
                                         }
+
                                         return true;
                                     })
                                     ->live()
-                                    ->label(__("Prix"))
+                                    ->label(__('Prix'))
                                     ->numeric(),
 
-                                Select::make('dimension_id')
+                                Select::make('dimension_id')->label('Dimension')
                                     ->relationship('dimension', 'dimension', function ($query) {
-                                        return $query->whereNotNull("dimension");
+                                        return $query->whereNotNull('dimension');
                                     })
                                     ->afterStateUpdated(function (Set $set, Get $get) {
                                         static $dimensions = [];
@@ -95,7 +98,7 @@ class OrderForm
                                         $quantity = intval($get('quantity'));
 
                                         if ($dimensionId && $quantity) {
-                                            if (!isset($dimensions[$dimensionId])) {
+                                            if (! isset($dimensions[$dimensionId])) {
                                                 $dimensions[$dimensionId] = Dimension::find($dimensionId);
                                             }
 
@@ -113,10 +116,12 @@ class OrderForm
                                     ->hidden(function (Get $get) {
                                         static $products = [];
 
-                                        $productId = $get("product_id");
-                                        if (!$productId) return false;
+                                        $productId = $get('product_id');
+                                        if (! $productId) {
+                                            return false;
+                                        }
 
-                                        if (!isset($products[$productId])) {
+                                        if (! isset($products[$productId])) {
                                             $products[$productId] = Product::find($productId);
                                         }
 
@@ -125,31 +130,31 @@ class OrderForm
                                     ->required(),
 
                                 Select::make('color_id')
-                                    ->label(__("Couleur"))
+                                    ->label(__('Couleur'))
                                     ->relationship('color', 'name')
                                     ->searchable()
                                     ->preload(),
 
-                                TextInput::make('quantity')
+                                TextInput::make('quantity')->label('Quantité')
                                     ->live()
                                     ->afterStateUpdated(function (Set $set, Get $get) {
                                         static $products = [];
                                         static $dimensions = [];
 
-                                        $quantity = intval($get("quantity"));
+                                        $quantity = intval($get('quantity'));
 
                                         if ($get('price')) {
                                             $productId = $get('product_id');
-                                            if (!isset($products[$productId])) {
+                                            if (! isset($products[$productId])) {
                                                 $products[$productId] = Product::find($productId);
                                             }
 
                                             $product = $products[$productId];
                                             if ($product?->price) {
-                                                $set("total", $quantity * $product->price);
+                                                $set('total', $quantity * $product->price);
                                             }
                                         } elseif ($dimensionId = $get('dimension_id')) {
-                                            if (!isset($dimensions[$dimensionId])) {
+                                            if (! isset($dimensions[$dimensionId])) {
                                                 $dimensions[$dimensionId] = Dimension::find($dimensionId);
                                             }
 
@@ -169,9 +174,9 @@ class OrderForm
                                     ->required()
                                     ->numeric(),
 
-                                TextInput::make('total')
+                                TextInput::make('total')->label('Total')
                                     ->live()
-                                    ->prefix("MAD")
+                                    ->prefix('MAD')
                                     ->required()
                                     ->numeric(),
                             ])
@@ -182,7 +187,7 @@ class OrderForm
                         Section::make()
                             ->schema([
                                 Select::make('user_id')
-                                    ->label(__("Client"))
+                                    ->label(__('Client'))
                                     ->options(
                                         User::query()
                                             ->whereNotNull('name')
@@ -193,31 +198,31 @@ class OrderForm
                                     ->required(),
 
                                 TextInput::make('code')
-                                    ->label(__("Code"))
+                                    ->label(__('Code'))
                                     ->required()
                                     ->maxLength(255),
 
                                 Select::make('shipping_id')
                                     ->relationship('shipping', 'name')
                                     ->searchable()
-                                    ->label(__("Expédition"))
+                                    ->label(__('Expédition'))
                                     ->preload(),
 
                                 Select::make('status')
-                                    ->label(__("État"))
+                                    ->label(__('État'))
                                     ->native(false)
                                     ->options(OrderStatusEnum::toArray())
                                     ->required(),
 
                                 TextInput::make('total_amount')
-                                    ->label(__("Montant total"))
+                                    ->label(__('Montant total'))
                                     ->live()
-                                    ->prefix("MAD")
+                                    ->prefix('MAD')
                                     ->required()
                                     ->numeric(),
                             ])
-                            ->columnSpan(1)
-                    ])->columnSpanFull()
+                            ->columnSpan(1),
+                    ])->columnSpanFull(),
             ]);
     }
 }

@@ -17,16 +17,14 @@ class FamiliesTable
             ->columns([
                 ImageColumn::make('image')
                     ->label('Image'),
-                    
+
                 TextColumn::make('name')
-                    ->label('Nom Famile')
+                    ->label('Nom de famille')
                     ->searchable(),
 
                 TextColumn::make('code')
                     ->label('Référence')
                     ->searchable(),
-
-                
 
                 TextColumn::make('created_at')
                     ->label('Créé le')
@@ -55,4 +53,3 @@ class FamiliesTable
             ]);
     }
 }
-

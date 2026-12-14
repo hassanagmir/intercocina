@@ -15,20 +15,20 @@ class ViewImagesTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')
+                TextColumn::make('name')->label('Nom')
                     ->searchable(),
-                TextColumn::make('path')
+                TextColumn::make('path')->label('Chemin')
                     ->searchable(),
-                TextColumn::make('string')
+                TextColumn::make('string')->label('Texte')
                     ->searchable(),
-                TextColumn::make('view_color_id')
+                TextColumn::make('view_color_id')->label('Couleur de vue')
                     ->numeric()
                     ->sortable(),
-                TextColumn::make('created_at')
+                TextColumn::make('created_at')->label('Créé le')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
+                TextColumn::make('updated_at')->label('Modifié le')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),

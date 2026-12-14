@@ -8,9 +8,13 @@ use UnitEnum;
 
 class ArticleCategoryResource extends QuotationCatalogueResource
 {
+    protected static ?string $modelLabel = 'Catégorie d’article';
+
+    protected static ?string $pluralModelLabel = 'Catégories d’articles';
+
     protected static ?string $model = ArticleCategory::class;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Catalog';
+    protected static string|UnitEnum|null $navigationGroup = 'Catalogue';
 
     protected static ?string $recordTitleAttribute = 'title';
 

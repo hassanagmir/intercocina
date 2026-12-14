@@ -11,20 +11,20 @@ class ContactInfolist
     {
         return $schema
             ->components([
-                TextEntry::make('full_name'),
-                TextEntry::make('phone'),
+                TextEntry::make('full_name')->label('Nom complet'),
+                TextEntry::make('phone')->label('Téléphone'),
                 TextEntry::make('email')
-                    ->label('Email address'),
-                TextEntry::make('message')
+                    ->label('Adresse e-mail'),
+                TextEntry::make('message')->label('Message')
                     ->columnSpanFull(),
-                // TextEntry::make('status')
+                // TextEntry::make('status')->label('Statut')
                 //     ->badge()
                 //     ->numeric(),
-                TextEntry::make('subject'),
-                TextEntry::make('created_at')
+                TextEntry::make('subject')->label('Sujet'),
+                TextEntry::make('created_at')->label('Créé le')
                     ->dateTime()
                     ->placeholder('-'),
-                TextEntry::make('updated_at')
+                TextEntry::make('updated_at')->label('Modifié le')
                     ->dateTime()
                     ->placeholder('-'),
             ]);

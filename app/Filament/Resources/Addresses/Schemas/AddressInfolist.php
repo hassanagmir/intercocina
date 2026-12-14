@@ -11,21 +11,21 @@ class AddressInfolist
     {
         return $schema
             ->components([
-                TextEntry::make('user_id')
+                TextEntry::make('user_id')->label('Utilisateur')
                     ->numeric(),
-                TextEntry::make('address_name'),
-                TextEntry::make('first_name'),
-                TextEntry::make('last_name'),
-                TextEntry::make('phone'),
-                TextEntry::make('city_id')
+                TextEntry::make('address_name')->label('Nom de l’adresse'),
+                TextEntry::make('first_name')->label('Prénom'),
+                TextEntry::make('last_name')->label('Nom'),
+                TextEntry::make('phone')->label('Téléphone'),
+                TextEntry::make('city_id')->label('Ville')
                     ->numeric(),
                 TextEntry::make('email')
-                    ->label('Email address')
+                    ->label('Adresse e-mail')
                     ->placeholder('-'),
-                TextEntry::make('created_at')
+                TextEntry::make('created_at')->label('Créé le')
                     ->dateTime()
                     ->placeholder('-'),
-                TextEntry::make('updated_at')
+                TextEntry::make('updated_at')->label('Modifié le')
                     ->dateTime()
                     ->placeholder('-'),
             ]);

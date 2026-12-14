@@ -11,16 +11,16 @@ class ViewImageInfolist
     {
         return $schema
             ->components([
-                TextEntry::make('name'),
-                TextEntry::make('path'),
-                TextEntry::make('string')
+                TextEntry::make('name')->label('Nom'),
+                TextEntry::make('path')->label('Chemin'),
+                TextEntry::make('string')->label('Texte')
                     ->placeholder('-'),
-                TextEntry::make('view_color_id')
+                TextEntry::make('view_color_id')->label('Couleur de vue')
                     ->numeric(),
-                TextEntry::make('created_at')
+                TextEntry::make('created_at')->label('Créé le')
                     ->dateTime()
                     ->placeholder('-'),
-                TextEntry::make('updated_at')
+                TextEntry::make('updated_at')->label('Modifié le')
                     ->dateTime()
                     ->placeholder('-'),
             ]);

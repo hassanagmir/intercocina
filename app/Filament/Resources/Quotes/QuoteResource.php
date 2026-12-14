@@ -37,16 +37,20 @@ use UnitEnum;
 
 class QuoteResource extends Resource
 {
+    protected static ?string $modelLabel = 'Devis';
+
+    protected static ?string $pluralModelLabel = 'Devis';
+
     protected static ?string $model = Quote::class;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Sales';
+    protected static string|UnitEnum|null $navigationGroup = 'Ventes';
 
     protected static ?string $recordTitleAttribute = 'quote_number';
 
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Select::make('client_id')->relationship('client', 'name')
+            Select::make('client_id')->label('Client')->relationship('client', 'name')
                 ->getOptionLabelFromRecordUsing(fn (Client $record) => $record->getFilamentName().' — '.$record->email)
                 ->searchable(['name', 'first_name', 'last_name', 'email', 'code'])->preload()->required()->live()
                 ->afterStateUpdated(function (Get $get, Set $set) {
@@ -57,11 +61,11 @@ class QuoteResource extends Resource
                     }
                     $set('lines', $lines);
                 }),
-            DatePicker::make('quote_date')->required()->default(today()),
-            DatePicker::make('valid_until')->afterOrEqual('quote_date'),
-            Select::make('status')->options(QuoteStatus::class)->default('draft')->disabled()->dehydrated(false),
-            Textarea::make('notes')->maxLength(10000)->columnSpanFull(),
-            Repeater::make('lines')->schema([
+            DatePicker::make('quote_date')->label('Date du devis')->required()->default(today()),
+            DatePicker::make('valid_until')->label('Valable jusqu’au')->afterOrEqual('quote_date'),
+            Select::make('status')->label('Statut')->options(QuoteStatus::class)->default('draft')->disabled()->dehydrated(false),
+            Textarea::make('notes')->label('Notes')->maxLength(10000)->columnSpanFull(),
+            Repeater::make('lines')->label('Lignes du devis')->schema([
                 Hidden::make('id'),
                 Select::make('article_id')->label('Article')
                     ->options(fn () => Article::query()->limit(50)->get()->mapWithKeys(fn (Article $article) => [$article->id => self::articleLabel($article)]))
@@ -69,28 +73,28 @@ class QuoteResource extends Resource
                     ->getOptionLabelUsing(fn ($value) => ($article = Article::find($value)) ? self::articleLabel($article) : null)
                     ->searchable()->live()->required()->columnSpan(2)
                     ->afterStateUpdated(fn (Get $get, Set $set) => self::snapshotArticle($get, $set)),
-                Select::make('tariff_id')->label('Tariff')->nullable()->searchable()->live()
-                    ->placeholder('Use article price')
+                Select::make('tariff_id')->label('Tarif')->nullable()->searchable()->live()
+                    ->placeholder('Utiliser le prix de l’article')
                     ->visible(fn (Get $get) => Article::whereKey($get('article_id'))->whereHas('tariffs')->exists())
                     ->options(fn (Get $get) => Article::find($get('article_id'))?->tariffs()->get()->mapWithKeys(fn (Tariff $tariff) => [$tariff->id => $tariff->reference.' - '.$tariff->title.' ('.$tariff->price.' MAD)']) ?? [])
                     ->getOptionLabelUsing(fn ($value) => ($tariff = Tariff::find($value)) ? $tariff->reference.' - '.$tariff->title : null)
                     ->rules(fn (Get $get) => [Rule::exists('tariffs', 'id')->where('reference', Article::find($get('article_id'))?->reference)])
-                    ->helperText('Optional. Leave blank to use the article price, or select a tariff to use its price.')
+                    ->helperText('Facultatif. Laissez vide pour utiliser le prix de l’article ou sélectionnez un tarif pour appliquer son prix.')
                     ->afterStateUpdated(fn (Get $get, Set $set) => self::snapshotTariff($get, $set)),
-                TextInput::make('reference')->disabled()->dehydrated(false),
-                TextInput::make('designation')->disabled()->dehydrated(false),
-                TextInput::make('unit_price')->numeric()->disabled()->dehydrated(false),
-                ...array_map(fn ($dimension) => TextInput::make($dimension)->label(ucfirst($dimension).' (mm)')->numeric()->minValue(0)->maxValue(99999999.99)->step(0.01), ['height', 'width', 'depth', 'thickness']),
-                TextInput::make('quantity')->numeric()->minValue(0.001)->maxValue(999999999.999)->step(0.001)->default(1)->required()->live(debounce: 300),
-                TextInput::make('discount_percent')->numeric()->minValue(0)->maxValue(100)->step(0.01)->default(0)->required()->live(debounce: 300),
-                TextInput::make('tax_rate')->numeric()->minValue(0)->maxValue(100)->step(0.01)->default(20)->required()->live(debounce: 300),
-                Placeholder::make('line_total')->content(fn (Get $get) => number_format(self::previewLine($get()), 2).' MAD'),
+                TextInput::make('reference')->label('Référence')->disabled()->dehydrated(false),
+                TextInput::make('designation')->label('Désignation')->disabled()->dehydrated(false),
+                TextInput::make('unit_price')->label('Prix unitaire')->numeric()->disabled()->dehydrated(false),
+                ...array_map(fn ($dimension) => TextInput::make($dimension)->label(__('admin.fields.'.$dimension).' (mm)')->numeric()->minValue(0)->maxValue(99999999.99)->step(0.01), ['height', 'width', 'depth', 'thickness']),
+                TextInput::make('quantity')->label('Quantité')->numeric()->minValue(0.001)->maxValue(999999999.999)->step(0.001)->default(1)->required()->live(debounce: 300),
+                TextInput::make('discount_percent')->label('Remise (%)')->numeric()->minValue(0)->maxValue(100)->step(0.01)->default(0)->required()->live(debounce: 300),
+                TextInput::make('tax_rate')->label('TVA (%)')->numeric()->minValue(0)->maxValue(100)->step(0.01)->default(20)->required()->live(debounce: 300),
+                Placeholder::make('line_total')->label('Total de la ligne HT')->content(fn (Get $get) => number_format(self::previewLine($get()), 2).' MAD'),
             ])->columns(3)->minItems(1)->maxItems(100)->defaultItems(1)->reorderable()->live()->columnSpanFull()
                 ->disabled(fn (?Quote $record) => $record && $record->status !== QuoteStatus::Draft),
-            Section::make('Totals')->schema([
-                Placeholder::make('total_excl_tax')->content(fn (Get $get) => self::previewTotals($get('lines') ?? [])['subtotal'].' MAD'),
-                Placeholder::make('total_tax')->content(fn (Get $get) => self::previewTotals($get('lines') ?? [])['tax'].' MAD'),
-                Placeholder::make('total_incl_tax')->content(fn (Get $get) => self::previewTotals($get('lines') ?? [])['total'].' MAD'),
+            Section::make('Totaux')->schema([
+                Placeholder::make('total_excl_tax')->label('Total HT')->content(fn (Get $get) => self::previewTotals($get('lines') ?? [])['subtotal'].' MAD'),
+                Placeholder::make('total_tax')->label('Total TVA')->content(fn (Get $get) => self::previewTotals($get('lines') ?? [])['tax'].' MAD'),
+                Placeholder::make('total_incl_tax')->label('Total TTC')->content(fn (Get $get) => self::previewTotals($get('lines') ?? [])['total'].' MAD'),
             ])->columns(3)->columnSpanFull(),
         ])->columns(2);
     }
@@ -152,14 +156,14 @@ class QuoteResource extends Resource
     public static function actions(): array
     {
         return [
-            Action::make('duplicate')->authorize('duplicate')->requiresConfirmation()->action(function (Quote $record, $livewire) {
+            Action::make('duplicate')->label('Dupliquer')->authorize('duplicate')->requiresConfirmation()->action(function (Quote $record, $livewire) {
                 $copy = app(QuoteService::class)->duplicate($record);
                 $livewire->redirect(self::getUrl('edit', ['record' => $copy]));
             }),
-            ...array_map(fn (QuoteStatus $status) => Action::make('mark_'.$status->value)->label('Mark as '.$status->value)->color($status->getColor())
+            ...array_map(fn (QuoteStatus $status) => Action::make('mark_'.$status->value)->label('Marquer comme : '.$status->getLabel())->color($status->getColor())
                 ->visible(fn (Quote $record) => Gate::allows('transition', $record) && $record->status->canTransitionTo($status))->requiresConfirmation()
                 ->action(fn (Quote $record) => app(QuoteService::class)->transition($record, $status)), [QuoteStatus::Sent, QuoteStatus::Accepted, QuoteStatus::Rejected, QuoteStatus::Expired]),
-            Action::make('download_pdf')->label('Download PDF')->authorize('view')->action(function (Quote $record) {
+            Action::make('download_pdf')->label('Télécharger le PDF')->authorize('view')->action(function (Quote $record) {
                 $pdf = Pdf::loadView('quotes.pdf', ['quote' => $record->load(['client', 'lines'])]);
 
                 return response()->streamDownload(fn () => print ($pdf->output()), $record->quote_number.'.pdf');
@@ -170,15 +174,15 @@ class QuoteResource extends Resource
     public static function table(Table $table): Table
     {
         return $table->columns([
-            TextColumn::make('quote_number')->searchable()->sortable(), TextColumn::make('client.name')->searchable()->sortable(),
-            TextColumn::make('quote_date')->date()->sortable(), TextColumn::make('status')->badge()->sortable(),
-            TextColumn::make('total_excl_tax')->money('MAD')->sortable(), TextColumn::make('total_tax')->money('MAD')->sortable(), TextColumn::make('total_incl_tax')->money('MAD')->sortable(),
+            TextColumn::make('quote_number')->label('Numéro de devis')->searchable()->sortable(), TextColumn::make('client.name')->label('Client')->searchable()->sortable(),
+            TextColumn::make('quote_date')->label('Date du devis')->date()->sortable(), TextColumn::make('status')->label('Statut')->badge()->sortable(),
+            TextColumn::make('total_excl_tax')->label('Total HT')->money('MAD')->sortable(), TextColumn::make('total_tax')->label('Total TVA')->money('MAD')->sortable(), TextColumn::make('total_incl_tax')->label('Total TTC')->money('MAD')->sortable(),
         ])->filters([
-            SelectFilter::make('status')->options(QuoteStatus::class),
-            SelectFilter::make('client')->relationship('client', 'name')
+            SelectFilter::make('status')->label('Statut')->options(QuoteStatus::class),
+            SelectFilter::make('client')->label('Client')->relationship('client', 'name')
                 ->getOptionLabelFromRecordUsing(fn (Client $record) => $record->getFilamentName().' — '.$record->email)
                 ->searchable(['name', 'first_name', 'last_name', 'email', 'code']),
-            Filter::make('quote_date')->schema([DatePicker::make('from'), DatePicker::make('until')])->query(fn (Builder $query, array $data) => $query->when($data['from'] ?? null, fn ($q, $date) => $q->whereDate('quote_date', '>=', $date))->when($data['until'] ?? null, fn ($q, $date) => $q->whereDate('quote_date', '<=', $date))),
+            Filter::make('quote_date')->label('Date du devis')->schema([DatePicker::make('from')->label('Du'), DatePicker::make('until')->label('Au')])->query(fn (Builder $query, array $data) => $query->when($data['from'] ?? null, fn ($q, $date) => $q->whereDate('quote_date', '>=', $date))->when($data['until'] ?? null, fn ($q, $date) => $q->whereDate('quote_date', '<=', $date))),
         ])->defaultSort('id', 'desc')->recordActions([ViewAction::make(), EditAction::make(), ...self::actions(), DeleteAction::make()]);
     }
 

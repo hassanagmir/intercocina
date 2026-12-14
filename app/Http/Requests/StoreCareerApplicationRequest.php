@@ -28,6 +28,7 @@ class StoreCareerApplicationRequest extends FormRequest
             'email' => ['required', 'email', 'max:191'],
             'phone' => ['required', 'string', 'max:30', 'regex:/^\+?[0-9][0-9\s().-]{5,28}[0-9]$/D'],
             'city' => ['required', 'string', 'max:100'],
+            'skills' => ['nullable', 'string', 'max:2000'],
             'experiences' => ['nullable', 'array', 'max:10'],
             'experiences.*' => ['required', 'array:company,months'],
             'experiences.*.company' => ['required', 'string', 'max:150'],
@@ -108,7 +109,7 @@ class StoreCareerApplicationRequest extends FormRequest
 
     public function attributes(): array
     {
-        $attributes = ['first_name' => 'prénom', 'last_name' => 'nom', 'email' => 'e-mail', 'phone' => 'téléphone', 'city' => 'ville', 'experiences' => 'expériences', 'educations' => 'formations', 'cv' => 'CV', 'consent' => 'consentement', 'lang_arabic' => 'niveau en arabe', 'lang_french' => 'niveau en français', 'lang_english' => 'niveau en anglais', 'lang_spanish' => 'niveau en espagnol', 'cf-turnstile-response' => 'vérification anti-robot'];
+        $attributes = ['first_name' => 'prénom', 'last_name' => 'nom', 'email' => 'e-mail', 'phone' => 'téléphone', 'city' => 'ville', 'experiences' => 'expériences', 'educations' => 'formations', 'cv' => 'CV', 'consent' => 'consentement', 'lang_arabic' => 'niveau en arabe', 'lang_french' => 'niveau en français', 'lang_english' => 'niveau en anglais', 'lang_spanish' => 'niveau en espagnol', 'skills' => 'compétences', 'cf-turnstile-response' => 'vérification anti-robot'];
         foreach (['experiences' => ['company' => 'société', 'months' => 'durée en mois'], 'educations' => ['level' => 'niveau', 'speciality' => 'spécialité', 'year' => 'année']] as $list => $fields) {
             $rows = $this->input($list, []);
             foreach (is_array($rows) ? array_keys($rows) : [] as $index) {

@@ -6,8 +6,8 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
@@ -48,14 +48,13 @@ class GroupForm
                                     ->label('Publié')
                                     ->required(),
                             ])
-                            ->columnSpan(1)
+                            ->columnSpan(1),
                     ])
                     ->columnSpanFull(),
 
-
                 Grid::make(4)
                     ->schema([
-                        Repeater::make('groupTypes')
+                        Repeater::make('groupTypes')->label('Types de section')
                             ->relationship('groupTypes')
                             ->schema([
                                 Select::make('type_id')
@@ -70,7 +69,7 @@ class GroupForm
                             ->reorderable()
                             ->collapsible()
                             ->cloneable()
-                            ->addActionLabel("Ajouter à types")
+                            ->addActionLabel('Ajouter à types')
                             ->columnSpanFull(1),
                     ])
                     ->columnSpanFull(),

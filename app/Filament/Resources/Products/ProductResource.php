@@ -13,7 +13,6 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Override;
 use UnitEnum;
 
 class ProductResource extends Resource
@@ -24,24 +23,19 @@ class ProductResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
-
     public static $dimansions = 300;
 
     public static function getModelLabel(): string
     {
-        return __("Produit");
+        return __('Produit');
     }
-
 
     public static function getGloballySearchableAttributes(): array
     {
         return ['name', 'description', 'tags', 'code'];
     }
 
-    protected static string | UnitEnum | null $navigationGroup = "Porduits";
-
-
-
+    protected static string|UnitEnum|null $navigationGroup = 'Produits';
 
     public static function form(Schema $schema): Schema
     {

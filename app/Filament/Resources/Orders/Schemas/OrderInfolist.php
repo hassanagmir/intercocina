@@ -3,10 +3,8 @@
 namespace App\Filament\Resources\Orders\Schemas;
 
 use App\Enums\OrderPayment;
-use App\Enums\OrderStatus;
 use App\Enums\OrderStatusEnum;
 use Filament\Infolists\Components\RepeatableEntry;
-
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -17,83 +15,83 @@ class OrderInfolist
     {
         return $schema
             ->components([
-                Section::make('Order Details')
+                Section::make('Détails de la commande')
                     ->columns(2)
                     ->schema([
                         TextEntry::make('code')
-                            ->label('Order Code')
+                            ->label('Code de commande')
                             ->copyable(),
 
                         TextEntry::make('type')
-                            ->label('Order Type')
+                            ->label('Type de commande')
                             ->placeholder('-'),
 
                         TextEntry::make('status')
-                            ->label('Status')
+                            ->label('Statut')
                             ->badge()
                             ->color(fn (OrderStatusEnum $state) => $state->getColor())
                             ->formatStateUsing(fn (OrderStatusEnum $state) => $state->getLabel()),
 
                         // TextEntry::make('payment')
-                        //     ->label('Payment Method')
+                        //     ->label('Mode de paiement')
                         //     ->badge()
                         //     ->color(fn (OrderPayment $state) => $state->getColor())
                         //     ->formatStateUsing(fn (OrderPayment $state) => $state->getLabel()),
 
                         TextEntry::make('total_amount')
-                            ->label('Total Amount')
+                            ->label('Montant total')
                             ->money('USD'),
                     ]),
 
-                Section::make('Customer & Delivery')
+                Section::make('Client et livraison')
                     ->columns(2)
                     ->schema([
                         TextEntry::make('user.name')
-                            ->label('Customer'),
+                            ->label('Client'),
 
                         TextEntry::make('shipping.name')
-                            ->label('Shipping Method')
+                            ->label('Mode de livraison')
                             ->placeholder('-'),
 
                         TextEntry::make('address.full_address')
-                            ->label('Delivery Address')
+                            ->label('Adresse de livraison')
                             ->placeholder('-')
                             ->columnSpanFull(),
                     ]),
 
-                Section::make('Products')
+                Section::make('Produits')
                     ->schema([
                         RepeatableEntry::make('products')
-                            ->label('Order Items')
+                            ->label('Articles commandés')
                             ->columns(4)
                             ->schema([
                                 TextEntry::make('name')
-                                    ->label('Product'),
+                                    ->label('Produit'),
 
                                 TextEntry::make('pivot.quantity')
-                                    ->label('Quantity')
+                                    ->label('Quantité')
                                     ->numeric(),
 
                                 TextEntry::make('pivot.price')
-                                    ->label('Unit Price')
+                                    ->label('Prix unitaire')
                                     ->money('USD'),
 
                                 TextEntry::make('pivot.subtotal')
-                                    ->label('Subtotal')
+                                    ->label('Sous-total')
                                     ->money('USD'),
                             ]),
                     ]),
 
-                Section::make('Timestamps')
+                Section::make('Dates')
                     ->columns(2)
                     ->schema([
                         TextEntry::make('created_at')
-                            ->label('Created At')
+                            ->label('Créé le')
                             ->dateTime()
                             ->placeholder('-'),
 
                         TextEntry::make('updated_at')
-                            ->label('Updated At')
+                            ->label('Modifié le')
                             ->dateTime()
                             ->placeholder('-'),
                     ]),

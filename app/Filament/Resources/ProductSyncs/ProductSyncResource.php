@@ -25,12 +25,11 @@ class ProductSyncResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'started_at';
 
-
-    protected static string | UnitEnum | null $navigationGroup = "Autorisation";
+    protected static string|UnitEnum|null $navigationGroup = 'Autorisation';
 
     public static function getModelLabel(): string
     {
-        return __("Async Produits");
+        return __('Synchronisation des produits');
     }
 
     public static function form(Schema $schema): Schema

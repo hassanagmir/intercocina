@@ -15,32 +15,32 @@ class ReclamationForm
         return $schema
             ->components([
 
-                Forms\Components\TextInput::make('client_number')
+                Forms\Components\TextInput::make('client_number')->label('Numéro de client')
                     ->required()
                     ->maxLength(255),
 
-                Forms\Components\TextInput::make('full_name')
+                Forms\Components\TextInput::make('full_name')->label('Nom complet')
                     ->required()
                     ->maxLength(255),
-                Forms\Components\TextInput::make('subject')
+                Forms\Components\TextInput::make('subject')->label('Sujet')
                     ->required()
                     ->maxLength(255),
 
-                Forms\Components\Select::make('status')
+                Forms\Components\Select::make('status')->label('Statut')
                     ->options(ClaimStatusEnum::class)
                     ->default(1)
                     ->required(),
-                Forms\Components\TextInput::make('phone')
+                Forms\Components\TextInput::make('phone')->label('Téléphone')
                     ->tel()
                     ->required()
                     ->maxLength(255),
-                Textarea::make('message')
+                Textarea::make('message')->label('Message')
                     ->required()
                     ->columnSpanFull(),
 
-                SpatieMediaLibraryFileUpload::make('attachments')
+                SpatieMediaLibraryFileUpload::make('attachments')->label('Pièces jointes')
                     ->downloadable()
-                    ->multiple()
+                    ->multiple(),
             ]);
     }
 }

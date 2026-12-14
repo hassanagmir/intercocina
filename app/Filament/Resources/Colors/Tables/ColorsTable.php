@@ -16,19 +16,19 @@ class ColorsTable
             ->columns([
                 Tables\Columns\ImageColumn::make('image')
                     ->circular()
-                    ->label(__("Image")),
+                    ->label(__('Image')),
                 Tables\Columns\TextColumn::make('name')
-                    ->label(__("Couleur"))
+                    ->label(__('Couleur'))
                     ->searchable(),
                 Tables\Columns\TextColumn::make('code')
-                    ->placeholder("__")
-                    ->label(__("Numero"))
+                    ->placeholder('__')
+                    ->label(__('Numero'))
                     ->searchable(),
                 Tables\Columns\IconColumn::make('status')
-                    ->label(__("Status"))
+                    ->label(__('Statut'))
                     ->boolean(),
                 Tables\Columns\TextColumn::make('created_at')
-                    ->label(__("Crée le"))
+                    ->label(__('Crée le'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),

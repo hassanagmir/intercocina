@@ -22,5 +22,7 @@
 @foreach (['arabic' => 'Arabe', 'french' => 'Français', 'english' => 'Anglais', 'spanish' => 'Espagnol'] as $key => $label)
 <p>{{ $label }} : {{ $application->{'lang_'.$key} ?? 'Non renseigné' }}</p>
 @endforeach
+<h2>Compétences</h2>
+<p>{{ $application->skills ?: 'Non renseignées' }}</p>
 <p>{{ $application->cv_path ? "Le CV est joint à ce message." : "Aucun CV joint à cette candidature." }}</p>
 </body></html>

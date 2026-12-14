@@ -16,30 +16,30 @@ class ReviewsTable
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('full_name')
-                    ->label(__("Nom complet"))
+                    ->label(__('Nom complet'))
                     ->searchable(),
                 Tables\Columns\TextColumn::make('email')
-                    ->label(__("E-mail"))
+                    ->label(__('E-mail'))
                     ->searchable(),
                 Tables\Columns\TextColumn::make('stars')
                     ->badge()
-                    ->label(__("Notation")),
+                    ->label(__('Notation')),
                 Tables\Columns\TextColumn::make('product.name')
-                    ->label(__("Produit"))
+                    ->label(__('Produit'))
                     ->numeric()
                     ->sortable(),
                 Tables\Columns\SelectColumn::make('status')
-                    ->label(__("Status"))
+                    ->label(__('Statut'))
                     // ->placeholder(false)
                     ->native(false)
                     ->options([
                         0 => 'En attend',
-                        1 => 'Accepte'
+                        1 => 'Accepte',
                     ]),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
-                    ->label(__("Crée le"))
+                    ->label(__('Crée le'))
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([

@@ -12,16 +12,16 @@ class ViewColorInfolist
     {
         return $schema
             ->components([
-                TextEntry::make('name'),
-                TextEntry::make('code')
+                TextEntry::make('name')->label('Nom'),
+                TextEntry::make('code')->label('Code')
                     ->placeholder('-'),
-                TextEntry::make('product_id')
+                TextEntry::make('product_id')->label('Produit')
                     ->numeric(),
                 ImageEntry::make('image'),
-                TextEntry::make('created_at')
+                TextEntry::make('created_at')->label('Créé le')
                     ->dateTime()
                     ->placeholder('-'),
-                TextEntry::make('updated_at')
+                TextEntry::make('updated_at')->label('Modifié le')
                     ->dateTime()
                     ->placeholder('-'),
             ]);

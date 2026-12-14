@@ -21,7 +21,7 @@ class Quote extends Model
     protected static function booted(): void
     {
         static::creating(function (self $quote) {
-            $quote->quote_date ??= today();
+            $quote->quote_date ??= today('Africa/Casablanca');
             $quote->status ??= QuoteStatus::Draft;
             $quote->quote_number = DB::transaction(function () {
                 $year = (int) now()->year;

@@ -8,9 +8,13 @@ use UnitEnum;
 
 class DiscountResource extends QuotationCatalogueResource
 {
+    protected static ?string $modelLabel = 'Remise';
+
+    protected static ?string $pluralModelLabel = 'Remises';
+
     protected static ?string $model = Discount::class;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Sales';
+    protected static string|UnitEnum|null $navigationGroup = 'Ventes';
 
     protected static ?string $recordTitleAttribute = 'percentage';
 

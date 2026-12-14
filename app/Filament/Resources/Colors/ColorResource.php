@@ -22,12 +22,11 @@ class ColorResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
-    protected static string | UnitEnum | null $navigationGroup = "Porduits";
-
+    protected static string|UnitEnum|null $navigationGroup = 'Produits';
 
     public static function getModelLabel(): string
     {
-        return __("couleur");
+        return __('couleur');
     }
 
     public static function form(Schema $schema): Schema

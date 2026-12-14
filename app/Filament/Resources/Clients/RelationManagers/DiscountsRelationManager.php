@@ -15,6 +15,12 @@ class DiscountsRelationManager extends RelationManager
 {
     protected static string $relationship = 'discounts';
 
+    protected static ?string $title = 'Remises';
+
+    protected static ?string $modelLabel = 'Remise';
+
+    protected static ?string $pluralModelLabel = 'Remises';
+
     public function form(Schema $schema): Schema
     {
         return $schema->components(QuotationCatalogueResource::discountFields(false));
@@ -22,7 +28,7 @@ class DiscountsRelationManager extends RelationManager
 
     public function table(Table $table): Table
     {
-        return $table->columns([TextColumn::make('family.title')->searchable()->sortable(), TextColumn::make('percentage')->suffix('%')->sortable()])
+        return $table->columns([TextColumn::make('family.title')->label('Famille')->searchable()->sortable(), TextColumn::make('percentage')->label('Remise (%)')->suffix('%')->sortable()])
             ->headerActions([CreateAction::make()])->recordActions([EditAction::make(), DeleteAction::make()]);
     }
 }

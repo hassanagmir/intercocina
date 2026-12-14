@@ -3,11 +3,13 @@
 namespace App\Filament\Widgets;
 
 use App\Models\User;
-use Filament\Widgets\ChartWidget;
 use Carbon\CarbonPeriod;
+use Filament\Widgets\ChartWidget;
 
 class UsersChart extends ChartWidget
 {
+    protected ?string $maxHeight = '230px';
+
     protected ?string $heading = 'Rapport des clients';
 
     protected string $color = 'primary';
@@ -42,12 +44,12 @@ class UsersChart extends ChartWidget
         return [
             'datasets' => [
                 [
-                    'label'           => 'Clients',
-                    'data'            => $counts,
+                    'label' => 'Clients',
+                    'data' => $counts,
                     'backgroundColor' => 'rgba(54, 162, 235, 0.2)',
-                    'borderColor'     => 'rgba(54, 162, 235, 1)',
-                    'fill'            => true,
-                    'tension'         => 0.4,
+                    'borderColor' => 'rgba(54, 162, 235, 1)',
+                    'fill' => true,
+                    'tension' => 0.4,
                 ],
             ],
             'labels' => $labels,

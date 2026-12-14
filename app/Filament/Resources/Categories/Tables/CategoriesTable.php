@@ -20,32 +20,29 @@ class CategoriesTable
             ->columns([
                 ImageColumn::make('image')
                     ->label(__('Image')),
-                    
+
                 TextColumn::make('name')
-                    ->label(__('Category'))
+                    ->label(__('Catégorie'))
                     ->searchable()
                     ->sortable(),
-                    
+
                 TextColumn::make('types_count')
                     ->counts('types')
                     ->label(__('Types'))
                     ->sortable()
                     ->alignCenter(),
-                    
-                    
+
                 IconColumn::make('status')
                     ->label(__('Statut'))
                     ->boolean()
                     ->sortable(),
-                    
 
-                    
                 TextColumn::make('created_at')
                     ->label(__('Créé le'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                    
+
                 TextColumn::make('updated_at')
                     ->label(__('Modifié le'))
                     ->dateTime()

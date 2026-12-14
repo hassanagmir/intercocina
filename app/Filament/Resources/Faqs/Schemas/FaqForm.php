@@ -17,19 +17,19 @@ class FaqForm
                     ->schema([
                         Section::make()
                             ->schema([
-                                Forms\Components\TextInput::make('question')
+                                Forms\Components\TextInput::make('question')->label('Question')
                                     ->required()
                                     ->maxLength(255),
                                 Forms\Components\Textarea::make('answer')
-                                    ->label(__("Répondre"))
+                                    ->label(__('Répondre'))
                                     ->required()
                                     ->columnSpanFull(),
                                 Forms\Components\Hidden::make('user_id')
-                                    ->default(fn() => auth()->id()),
+                                    ->default(fn () => auth()->id()),
 
-                            ])->columnSpanFull()
+                            ])->columnSpanFull(),
 
-                    ])->columnSpanFull()
+                    ])->columnSpanFull(),
             ]);
     }
 }

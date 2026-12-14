@@ -12,6 +12,8 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class OrdersOverview extends StatsOverviewWidget
 {
+    protected ?string $heading = 'Vue d’ensemble';
+
     protected function getStats(): array
     {
         $startOfLastYear = now()->subYear()->startOfDay();

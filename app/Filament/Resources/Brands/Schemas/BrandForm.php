@@ -19,23 +19,22 @@ class BrandForm
                         Section::make()
                             ->schema([
                                 Forms\Components\TextInput::make('name')
-                                    ->placeholder(__("Nom du marque"))
-                                    ->label(__("Nom"))
+                                    ->placeholder(__('Nom de la marque'))
+                                    ->label(__('Nom'))
                                     ->required()
                                     ->maxLength(255),
 
                                 Forms\Components\TagsInput::make('tags')
-                                    ->label(__("Mots clés"))
-                                    ->placeholder(__("Mot-clé"))
+                                    ->label(__('Mots clés'))
+                                    ->placeholder(__('Mot-clé'))
                                     ->separator(',')
                                     ->splitKeys(['Tab', ','])
                                     ->default(null),
 
-                                Forms\Components\Textarea::make('description')
+                                Forms\Components\Textarea::make('description')->label('Description')
                                     ->rows(5)
                                     ->columnSpanFull(),
                             ])->columnSpan(2),
-
 
                         Section::make()
                             ->schema([
@@ -49,12 +48,12 @@ class BrandForm
                                 Forms\Components\Toggle::make('status')
                                     ->inline(false)
                                     ->helperText('Rendre cette marque visible pour tout le monde.')
-                                    ->label(__("Visibilité"))
+                                    ->label(__('Visibilité'))
                                     ->default(true)
                                     ->required(),
                             ])->columnSpan(1),
 
-                    ])->columnSpanfull()
+                    ])->columnSpanfull(),
             ]);
     }
 }

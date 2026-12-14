@@ -11,7 +11,7 @@ class CareerApplication extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = ['first_name', 'last_name', 'email', 'phone', 'city', 'lang_arabic', 'lang_french', 'lang_english', 'lang_spanish', 'cv_path', 'cv_original_name', 'consent_at', 'ip_address', 'status', 'notes'];
+    protected $fillable = ['first_name', 'last_name', 'email', 'phone', 'city', 'skills', 'lang_arabic', 'lang_french', 'lang_english', 'lang_spanish', 'cv_path', 'cv_original_name', 'consent_at', 'ip_address', 'status', 'notes'];
 
     protected function casts(): array
     {

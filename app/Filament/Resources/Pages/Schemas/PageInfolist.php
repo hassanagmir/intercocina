@@ -12,22 +12,22 @@ class PageInfolist
     {
         return $schema
             ->components([
-                TextEntry::make('title'),
-                TextEntry::make('description')
+                TextEntry::make('title')->label('Titre'),
+                TextEntry::make('description')->label('Description')
                     ->placeholder('-')
                     ->columnSpanFull(),
-                TextEntry::make('tags')
+                TextEntry::make('tags')->label('Étiquettes')
                     ->placeholder('-'),
-                TextEntry::make('content')
+                TextEntry::make('content')->label('Contenu')
                     ->placeholder('-')
                     ->columnSpanFull(),
                 ImageEntry::make('image')
                     ->placeholder('-'),
-                TextEntry::make('slug'),
-                TextEntry::make('created_at')
+                TextEntry::make('slug')->label('Identifiant URL'),
+                TextEntry::make('created_at')->label('Créé le')
                     ->dateTime()
                     ->placeholder('-'),
-                TextEntry::make('updated_at')
+                TextEntry::make('updated_at')->label('Modifié le')
                     ->dateTime()
                     ->placeholder('-'),
             ]);

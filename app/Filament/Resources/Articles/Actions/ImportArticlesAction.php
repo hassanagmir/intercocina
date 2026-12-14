@@ -20,23 +20,23 @@ class ImportArticlesAction
 {
     public static function make(): Action
     {
-        return Action::make('importArticles')->label('Import articles')->icon('heroicon-o-arrow-up-tray')
+        return Action::make('importArticles')->label('Importer des articles')->icon('heroicon-o-arrow-up-tray')
             ->visible(fn () => Gate::allows('create', Article::class))
-            ->modalDescription('Upload an Excel or UTF-8 CSV file using the French or English template headers. Dimensions are height × width. The whole import is rolled back if any row is invalid.')
+            ->modalDescription('Importez un fichier Excel ou CSV UTF-8 avec les en-têtes du modèle en français ou en anglais. Les dimensions sont hauteur × largeur. L’importation est annulée si une ligne est invalide.')
             ->schema([
-                FileUpload::make('file')->label('Excel or CSV file')->required()->storeFiles(false)->maxSize(10240)
+                FileUpload::make('file')->label('Fichier Excel ou CSV')->required()->storeFiles(false)->maxSize(10240)
                     ->acceptedFileTypes(['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel', 'text/csv', 'text/plain'])
-                    ->helperText('First sheet only. Maximum 10,000 rows and 10 MB. Comma decimal prices are supported.'),
-                Select::make('family_id')->label('Family')->options(fn () => Family::orderBy('title')->pluck('title', 'id'))->required()->searchable(),
-                Select::make('category_id')->label('Category')->options(fn () => ArticleCategory::orderBy('title')->pluck('title', 'id'))->searchable(),
-                Toggle::make('update_existing')->label('Update existing articles by reference')->default(false)
-                    ->helperText('When enabled, imported fields, family, and category replace the existing values. Saved quote price snapshots remain unchanged.'),
-            ])->modalSubmitActionLabel('Import')->action(function (array $data) {
+                    ->helperText('Première feuille uniquement. Maximum 10 000 lignes et 10 Mo. Les prix avec une virgule décimale sont acceptés.'),
+                Select::make('family_id')->label('Famille')->options(fn () => Family::orderBy('title')->pluck('title', 'id'))->required()->searchable(),
+                Select::make('category_id')->label('Catégorie')->options(fn () => ArticleCategory::orderBy('title')->pluck('title', 'id'))->searchable(),
+                Toggle::make('update_existing')->label('Mettre à jour les articles existants par référence')->default(false)
+                    ->helperText('Si cette option est activée, les champs importés, la famille et la catégorie remplacent les valeurs existantes. Les prix enregistrés dans les devis sont conservés.'),
+            ])->modalSubmitActionLabel('Importer')->action(function (array $data) {
                 Gate::authorize('create', Article::class);
                 $file = $data['file'];
                 $type = match (strtolower($file->getClientOriginalExtension())) {
                     'xlsx' => \Maatwebsite\Excel\Excel::XLSX, 'xls' => \Maatwebsite\Excel\Excel::XLS, 'csv' => \Maatwebsite\Excel\Excel::CSV,
-                    default => throw ValidationException::withMessages(['file' => 'Upload an .xlsx, .xls, or .csv file.']),
+                    default => throw ValidationException::withMessages(['file' => 'Importez un fichier .xlsx, .xls ou .csv.']),
                 };
                 $import = new ArticleImport((int) $data['family_id'], isset($data['category_id']) ? (int) $data['category_id'] : null, (bool) ($data['update_existing'] ?? false));
                 try {
@@ -45,9 +45,9 @@ class ImportArticlesAction
                     throw $exception;
                 } catch (Throwable $exception) {
                     report($exception);
-                    throw ValidationException::withMessages(['file' => 'The file could not be imported. Check its format and references, then retry.']);
+                    throw ValidationException::withMessages(['file' => 'Le fichier n’a pas pu être importé. Vérifiez son format et ses références, puis réessayez.']);
                 }
-                Notification::make()->title('Article import completed')->body("{$import->created} created, {$import->updated} updated.")->success()->send();
+                Notification::make()->title('Importation des articles terminée')->body("{$import->created} créé(s), {$import->updated} mis à jour.")->success()->send();
             });
     }
 }

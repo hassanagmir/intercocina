@@ -9,24 +9,27 @@ use App\Filament\Resources\Pages\Pages\ViewPage;
 use App\Filament\Resources\Pages\Schemas\PageForm;
 use App\Filament\Resources\Pages\Schemas\PageInfolist;
 use App\Filament\Resources\Pages\Tables\PagesTable;
-use Filament\Resources\Resource;
-use Filament\Support\Icons\Heroicon;
-use Filament\Schemas\Schema;
-use Filament\Tables\Table;
 use App\Models\Page;
 use BackedEnum;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Table;
 use UnitEnum;
 
 class PageResource extends Resource
 {
+    protected static ?string $modelLabel = 'Page';
+
+    protected static ?string $pluralModelLabel = 'Pages';
+
     protected static ?string $model = Page::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
 
     protected static ?string $recordTitleAttribute = 'title';
 
-
-    protected static string | UnitEnum | null $navigationGroup = "Plus d'options";
+    protected static string|UnitEnum|null $navigationGroup = "Plus d'options";
 
     public static function form(Schema $schema): Schema
     {
@@ -42,7 +45,6 @@ class PageResource extends Resource
     {
         return PagesTable::configure($table);
     }
-
 
     public static function getRelations(): array
     {

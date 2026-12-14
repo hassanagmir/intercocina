@@ -3,15 +3,14 @@
 namespace App\Filament\Resources\Categories\Schemas;
 
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\Toggle;
-use Filament\Schemas\Components\Grid;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TagsInput;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-use Illuminate\Support\Str;
 
 class CategoryForm
 {
@@ -30,7 +29,7 @@ class CategoryForm
                                     ->columnSpanFull(),
 
                                 TagsInput::make('tags')
-                                    ->label(__('Tags'))
+                                    ->label(__('Étiquettes'))
                                     ->separator(','),
 
                                 RichEditor::make('content')
@@ -42,7 +41,7 @@ class CategoryForm
                             ->columnSpan(1)
                             ->schema([
                                 TextInput::make('name')
-                                    ->label(__('Category'))
+                                    ->label(__('Catégorie'))
                                     ->required()
                                     ->maxLength(255),
                                 FileUpload::make('image')
@@ -55,7 +54,7 @@ class CategoryForm
                                     ->label(__('Actif'))
                                     ->default(true)
                                     ->inline(false),
-                            ])
+                            ]),
                     ])->columnSpanFull(),
             ]);
     }

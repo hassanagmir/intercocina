@@ -18,6 +18,10 @@ use Filament\Tables\Table;
 
 class ViewImageResource extends Resource
 {
+    protected static ?string $modelLabel = 'Image de vue';
+
+    protected static ?string $pluralModelLabel = 'Images de vue';
+
     protected static ?string $model = ViewImage::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
