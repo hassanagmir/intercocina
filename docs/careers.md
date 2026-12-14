@@ -20,9 +20,6 @@ New `.env.example` settings:
 | `CAREERS_MAILER` | `smtp` | Named mailer from `config/mail.php`; use a real mail transport, never a log transport or a failover containing a log transport |
 | `CAREERS_HR_EMAIL` | `RH@INTERCOCINA.COM` | HR recipient |
 | `CAREERS_RETENTION_MONTHS` | `24` | Application retention period |
-| `VIRUSTOTAL_API_KEY` | empty | Required for CV uploads; VirusTotal scans the temporary file before permanent storage |
-
-CV uploads are sent from the backend to VirusTotal's standard `/api/v3/files` endpoint and accepted only after `/api/v3/analyses/{id}` reports a completed analysis with no malicious or suspicious detections. A missing key, API failure, or unfinished analysis returns a French validation error; no application or CV is stored. Applications without a CV are unaffected. Standard VirusTotal submissions enter its shared dataset, so the candidate form discloses this before submission.
 | `TURNSTILE_SECRET` | empty | Enables mandatory server-side Turnstile verification when set |
 
 Configure the existing `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, and `MAIL_FROM_*` settings. Existing `QUEUE_CONNECTION=database` is retained. Queue dispatch failures are logged with application ID and exception type; the committed submission remains successful. Delivery jobs retry up to three times. Monitor failed jobs and queue dispatch errors operationally. If a queue dispatch fails, no automatic redispatch is implemented. The candidate confirmation is also queued, so its transport failure cannot fail the HTTP request.

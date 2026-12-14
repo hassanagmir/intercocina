@@ -5,7 +5,6 @@ use App\Mail\ApplicationReceivedMail;
 use App\Mail\NewCareerApplicationMail;
 use App\Models\CareerApplication;
 use App\Models\CareerApplicationEducation;
-use App\Services\CareerCvScanner;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
@@ -27,9 +26,6 @@ function careerPayload(): array
     ];
 }
 beforeEach(function () {
-    $scanner = Mockery::mock(CareerCvScanner::class);
-    $scanner->shouldReceive('scan')->andReturnNull();
-    app()->instance(CareerCvScanner::class, $scanner);
     Storage::fake('careers');
     Mail::fake();
     config(['careers.turnstile_secret' => null]);
