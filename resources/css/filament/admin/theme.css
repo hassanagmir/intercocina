@@ -32,10 +32,15 @@
     padding: 1rem;
 }
 
-/* ---------- Compact form: single source of truth ---------- */
+/* Slightly shorter controls across Filament pages. */
+.fi-page {
+    --compact-h: 2rem;
+}
+
+/* Product forms and dialogs are already compact. */
 .compact-form,
 .fi-modal {
-    --compact-h: 2rem;
+    --compact-h: 1.875rem;
 }
 
 /* Font */
@@ -45,27 +50,28 @@
 }
 
 /* Text inputs: same height, text centered */
-:is(.compact-form, .fi-modal) input.fi-input,
-:is(.compact-form, .fi-modal) select.fi-input,
-:is(.compact-form, .fi-modal) select.fi-select-input {
+:is(.fi-page, .fi-modal) input.fi-input,
+:is(.fi-page, .fi-modal) select.fi-input,
+:is(.fi-page, .fi-modal) select.fi-select-input {
     height: var(--compact-h);
     min-height: var(--compact-h);
     padding-block: 0;
-    font-size: 0.8125rem;
-    line-height: 1rem;
 }
 
 /* Custom (non-native) select button: same height, content centered */
-:is(.compact-form, .fi-modal) .fi-select-input-btn {
+:is(.fi-page, .fi-modal) .fi-select-input-btn {
     min-height: var(--compact-h);
     padding-block: 0;
     display: flex;
     align-items: center;
+}
+
+:is(.compact-form, .fi-modal) :is(input.fi-input, select.fi-input, select.fi-select-input, .fi-select-input-btn) {
     font-size: 0.8125rem;
     line-height: 1rem;
 }
 
-/* Textareas keep a little vertical padding and are NOT forced to 2rem */
+/* Textareas retain their natural height. */
 :is(.compact-form, .fi-modal) textarea.fi-input {
     height: auto;
     min-height: 0;
